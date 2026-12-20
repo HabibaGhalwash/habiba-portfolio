@@ -2,6 +2,7 @@ import { LightboxProvider } from './lib/lightbox'
 import { profile } from './data/content'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
+import ZipperIntro from './components/ZipperIntro'
 import Hero from './components/Hero'
 import About from './components/About'
 import Marquee from './components/Marquee'
@@ -16,6 +17,7 @@ export default function App() {
     <LightboxProvider>
       <Cursor />
       <Nav />
+      <ZipperIntro />
       <Hero />
       <main>
         <About />

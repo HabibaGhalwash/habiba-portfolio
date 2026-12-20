@@ -52,14 +52,28 @@ nav a:hover{background:var(--orange);color:var(--brown);transform:translateY(-3p
 .stats div b{display:block;font-family:'Bricolage Grotesque';font-size:3rem;color:var(--rose);letter-spacing:-.04em}
 .stats div span{font-weight:700;font-size:.85rem}
 .frame{background:var(--sage);border-radius:44px 44px 44px 120px;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;position:relative;transition:transform .2s;transform-style:preserve-3d}
-.avw{width:100%;height:100%;border-radius:inherit;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;position:absolute;inset:0}
-.fl{width:100%}
-.av3d{display:block;width:100%;height:auto;aspect-ratio:1;cursor:pointer;transform-origin:50% 100%;scale:1.04;touch-action:manipulation}
+.avw{width:100%;height:100%;border-radius:inherit;overflow:hidden;position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.fl{position:absolute;inset:0;transform-origin:50% 100%;scale:1.04}
+.av3d{position:absolute;left:-35%;top:-35%;width:170%;height:170%;display:block;pointer-events:none}
+.props{position:absolute;inset:0;pointer-events:none}
+.pfly,.phand{position:absolute;opacity:0;transition:opacity .2s;transform:translate(-50%,-50%)}
+.pfly{width:6%;fill:#111}
+.pfly .wing{fill:rgba(220,235,255,.75);transform-origin:16px 15px;animation:flap .05s linear infinite alternate}
+.pfly .wing.r{animation-direction:alternate-reverse}
+@keyframes flap{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.phand{width:11%;fill:#fff;stroke:#3a1d14;stroke-width:1.4;stroke-linejoin:round}
+.phand .grab{display:none}
+.phand.shut .open{display:none}
+.phand.shut .grab{display:block}
 .hi{position:absolute;top:-14px;right:-6px;z-index:3;background:var(--brown);color:var(--butter);font:800 1.1rem 'Bricolage Grotesque';padding:12px 20px;border-radius:24px 24px 4px 24px;animation:wv 2.4s ease-in-out infinite}
 @keyframes wv{50%{transform:rotate(-6deg) scale(1.08)}}
-.heart{position:absolute;bottom:30%;width:22px;height:22px;pointer-events:none;z-index:4;opacity:0;transform:translate3d(0,40px,0) scale(.7);animation:hup 1.9s cubic-bezier(.18,.8,.2,1) forwards;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
-.heart svg{display:block;width:100%;height:100%}
-.heart--sparkle{width:18px;height:18px}
+.heart,.fx{position:absolute;bottom:30%;width:22px;height:22px;pointer-events:none;z-index:4;opacity:0;transform:translate3d(0,40px,0) scale(.7);animation:hup 1.9s cubic-bezier(.18,.8,.2,1) forwards;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
+.heart svg,.fx svg{display:block;width:100%;height:100%}
+.heart--sparkle,.fx--sparkle{width:18px;height:18px}
+.fx--z{bottom:auto;width:auto;height:auto;font:800 1.6rem 'Bricolage Grotesque';color:var(--brown);animation:zup 2.6s ease-out forwards}
+.fx--tear{bottom:auto;width:9px;height:13px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(#cfeeff,#7cc4ec);animation:tear 1.5s ease-in forwards;filter:none}
+@keyframes zup{0%{opacity:0;transform:translate(0,10px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(26px,-90px) scale(1.5) rotate(14deg)}}
+@keyframes tear{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(120px) scale(1)}}
 @keyframes hup{0%{opacity:0;transform:translate3d(0,10px,0) scale(.7) rotate(0deg)}10%{opacity:1}30%{transform:translate3d(0,-10px,0) scale(1.04) rotate(-8deg)}60%{transform:translate3d(0,-120px,0) scale(1.2) rotate(12deg)}100%{opacity:0;transform:translate3d(0,-230px,0) scale(1.45) rotate(-10deg)}}
 
 /* ───────────── Marquee ───────────── */
@@ -95,6 +109,7 @@ nav a:hover{background:var(--orange);color:var(--brown);transform:translateY(-3p
 .shots{display:flex;gap:12px;align-items:center;justify-content:center}
 .shots img{border-radius:16px;max-width:100%;box-shadow:0 8px 24px #0003}
 .shots img.full{width:100%}
+.shots.col{flex-direction:column;gap:14px}
 .shots.cc{gap:14px;padding:0}
 .shots.cc .w{width:64%;flex:none;position:relative;z-index:1;margin:0}
 .shots img.ph{width:30%;flex:none;margin-left:0;position:relative;z-index:2;border-radius:0;box-shadow:none;filter:drop-shadow(0 14px 22px #0004)}
@@ -194,3 +209,18 @@ footer{background:var(--brown);color:#fff8;text-align:center;padding:24px;font-s
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ───────────── Zipper intro (puffer jacket) ───────────── */
+html.zipping,html.zipping body{overflow:hidden}
+.zip{position:fixed;inset:0;z-index:40;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.zip-half{position:absolute;inset:0;will-change:clip-path,transform;transform-origin:50% 100%}
+.zip-art{display:block}
+.zip-slider{position:absolute;left:0;top:0;width:64px;height:214px;z-index:3;touch-action:none;cursor:grab;will-change:transform;transform-origin:50% 22px;filter:drop-shadow(0 8px 8px #3a1d1466);outline:none}
+.zip-slider.grab{cursor:grabbing}
+.zip-slider:focus-visible{outline:3px solid var(--butter);outline-offset:4px;border-radius:12px}
+.zip-slider svg{display:block;pointer-events:none}
+.zip-tab{transform-origin:32px 62px;animation:tabswing 2.8s ease-in-out infinite}
+@keyframes tabswing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.zip-skip{position:absolute;right:clamp(14px,3vw,34px);bottom:clamp(14px,3vw,30px);z-index:4;background:#3a1d14cc;color:var(--butter);border:0;border-radius:99px;padding:9px 16px;font:700 .8rem 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.zip-skip:hover{background:var(--brown)}
+@media(hover:hover) and (pointer:fine){.zip-slider,.zip-skip{cursor:none}}

@@ -1,4 +1,4 @@
-import { careconnect, jellycat, ncw, salesDashboard } from '../data/content'
+import { careconnect, jellycat, ncw, salesDashboard, brandIntel } from '../data/content'
 import Reveal from './Reveal'
 import Project from './Project'
 import CaseStudy from './CaseStudy'
@@ -70,9 +70,30 @@ export default function Work() {
         <span className="btn">Power BI</span>
       </Project>
 
+      {/* ── Brand Intelligence ── */}
+      <Project
+        title="Brand Intelligence Dashboards"
+        style={{ marginTop: 28 }}
+        media={
+          <div className="shots col">
+            {brandIntel.shots.map((s) => (
+              <ZoomImg key={s.alt} className="full" src={s.src} alt={s.alt} />
+            ))}
+          </div>
+        }
+      >
+        <p>
+          A bilingual (English and Arabic) Power BI report on Egypt. One page tracks the economy: population, inflation,
+          GDP, GDP growth and unemployment from 1960 to today, with a year filter. The other tracks Google search
+          interest for Coca-Cola, Pepsi and Spiro Spathis over time, by governorate and on a brand leaderboard.
+        </p>
+        <span className="btn">Power BI</span>
+      </Project>
+
       {/* ── Jellycat ── */}
       <Project
         title="Jellycat Shop"
+        tone="sage"
         media={
           <div className="jgrid">
             {jellycat.shots.map((s) => (
@@ -97,7 +118,6 @@ export default function Work() {
       {/* ── NCW ── */}
       <Project
         title="NCW Activity Reporting Platform"
-        tone="sage"
         media={
           <div className="ncwwrap">
             <ZoomImg className="dk" src={ncw.desktop} alt="NCW activity management screen" />

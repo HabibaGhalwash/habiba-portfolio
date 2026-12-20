@@ -20,6 +20,8 @@ import activity from '../assets/img/activity-diagram.jpg'
 import classDiagram from '../assets/img/class-diagram.jpg'
 import sequence from '../assets/img/sequence-diagram.jpg'
 import salesDashboardImg from '../assets/img/sales-dashboard.jpg'
+import biEconomic from '../assets/img/bi-economic.jpg'
+import biSearch from '../assets/img/bi-search-trends.jpg'
 import jellyAbout from '../assets/img/jellycat-about.jpg'
 import jellyShop from '../assets/img/jellycat-shop.jpg'
 import jellyCart from '../assets/img/jellycat-cart.jpg'
@@ -105,6 +107,13 @@ export const careconnect = {
 }
 
 export const salesDashboard = { src: salesDashboardImg }
+
+export const brandIntel = {
+  shots: [
+    { src: biEconomic, alt: 'Brand Intelligence economic overview dashboard for Egypt' },
+    { src: biSearch, alt: 'Brand Intelligence dashboard of Egyptian soft drinks Google search trends' },
+  ],
+}
 
 export const jellycat = {
   repo: 'https://github.com/HabibaGhalwash/Jellycat',

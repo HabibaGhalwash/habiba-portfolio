@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { onPointer } from '../lib/pointer'
 
-const HOVERABLE = 'a,button,.pill,.note,.bub,.st,[role="button"]'
+const HOVERABLE = 'a,button,.pill,.note,.bub,.st,.zip-slider,[role="button"]'
 
 /** Orange dot + trailing ring that grows over interactive things. Mouse devices only. */
 export default function Cursor() {
